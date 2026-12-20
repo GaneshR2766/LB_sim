@@ -1,0 +1,44 @@
+{
+  "companyName": "NexusCorp IAM Portal",
+  "manager": {
+    "name": "Vikram",
+    "role": "Senior Manager",
+    "account": "vikram_admin@nexuscorp"
+  },
+  "employee": {
+    "name": "Arun",
+    "id": "EMP-1042",
+    "role": "Junior Developer"
+  },
+  "activityLogs": [
+    "[09:15] Vikram logged in from Exec Lounge Wi-Fi",
+    "[09:30] Reassigned \"Q4 Auth Migration\" -> Arun (EMP-1042)",
+    "[10:45] Marked status: \"In Break / Tea Time\"",
+    "[14:10] Presented Arun's code to VP as own work",
+    "[15:50] HR Update: Added Arun (EMP-1042) to Layoff List",
+    "[15:52] NOTE: Manager left IAM admin session unlocked!"
+  ],
+  "simulationDates": [
+    "2026-12-28",
+    "2027-01-04",
+    "2027-01-10",
+    "2027-01-14",
+    "2027-01-15"
+  ],
+  "targets": [
+    {
+      "value": "vikram_admin_auth",
+      "label": "vikram_admin@nexuscorp (Manager Auth DB)"
+    },
+    {
+      "value": "payroll_server",
+      "label": "prod_payroll_cluster (All Department Data)"
+    }
+  ],
+  "defenses": [
+    "Least-Privilege Access",
+    "Mandatory Code Reviews",
+    "Instant Credential Revocation",
+    "Immutable Backups"
+  ]
+}

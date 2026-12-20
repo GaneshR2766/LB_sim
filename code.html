@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Bomb Simulation — Insider Threat Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span id="companyTitle">NexusCorp IAM Portal</span>
+      <span class="badge">Live Sandbox</span>
+    </div>
+    <nav class="steps">
+      <span class="step-pill active" id="pill-1">1. The Motive</span>
+      <span class="step-pill" id="pill-2">2. Plant Bomb</span>
+      <span class="step-pill" id="pill-3">3. Time Passes</span>
+      <span class="step-pill" id="pill-4">4. Execution</span>
+    </nav>
+    <button class="btn btn-outline" onclick="toggleFullscreen()">Fullscreen</button>
+  </header>
+
+  <main class="container">
+    <!-- SCREEN 1: THE MOTIVE -->
+    <section class="screen active" id="screen-1">
+      <div class="card">
+        <h1>Act 1: The Manager's Portal</h1>
+        <p id="scenarioIntro">
+          Simulation scenario: <strong>Vikram (Senior Manager)</strong> takes credit for junior developer
+          <strong>Arun's</strong> work while drinking tea—and just placed Arun on the layoff list to save budget.
+        </p>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="card sub-card">
+            <h2>Manager Activity Log</h2>
+            <div class="terminal" id="activityLog" style="min-height: 170px;"></div>
+          </div>
+
+          <div class="card sub-card flex-col-between">
+            <div>
+              <h2>Vulnerability Detected</h2>
+              <p>
+                Because the manager didn't enforce <strong>Least Privilege</strong> or lock his session,
+                the disgruntled employee gains temporary access to the authentication server's routine script.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Insider Threat</span>
+                <span class="tag">Unlocked Session</span>
+                <span class="tag">No Code Review</span>
+              </div>
+            </div>
+            <button class="btn btn-amber full-btn" onclick="goToScreen(2)">
+              Access Manager's Auth Routine →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: PLANT THE LOGIC BOMB -->
+    <section class="screen" id="screen-2">
+      <div class="card">
+        <h1>Act 2: Planting the Logic Bomb</h1>
+        <p>
+          Inside <code>auth_nightly_sync.py</code>, configure the hidden condition (trigger) and payload
+          that will lie completely dormant until triggered.
+        </p>
+
+        <div class="grid-2">
+          <div>
+            <div class="form-group">
+              <label for="targetSelect">Target Account / System</label>
+              <select id="targetSelect" onchange="updateCodePreview()"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="triggerSelect">Logic Bomb Trigger Type</label>
+              <select id="triggerSelect" onchange="updateCodePreview()">
+                <option value="deadman">Dead Man's Switch (If EMP-1042 removed from HR DB)</option>
+                <option value="date">Time Trigger (Specific Date: 2027-01-15)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="payloadSelect">Malicious Payload (Simulated Only)</label>
+              <select id="payloadSelect" onchange="updateCodePreview()">
+                <option value="wipe">Wipe Auth Keys &amp; Lock Manager Out</option>
+                <option value="corrupt">Corrupt Presentation &amp; Server Logs</option>
+              </select>
+            </div>
+
+            <button class="btn btn-danger full-btn" onclick="plantBomb()">
+              Inject &amp; Hide in Nightly Cron Job
+            </button>
+          </div>
+
+          <div>
+            <label>Live Code Preview (<code>auth_nightly_sync.py</code>)</label>
+            <div class="terminal" id="codePreview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: TIME PASSING -->
+    <section class="screen" id="screen-3">
+      <div class="card center-card">
+        <h1>Act 3: Dormant Phase — Time Passing</h1>
+        <p>
+          The logic bomb is now live inside the server. Antivirus doesn't flag it because it uses ordinary
+          <code>if/else</code> statements and does nothing until the trigger becomes <strong>TRUE</strong>.
+        </p>
+
+        <div class="clock-display" id="simDate">2026-12-21</div>
+
+        <div class="status-box narrow-box">
+          <span>Bomb State: <strong id="bombState" class="text-green">DORMANT (Sleeping)</strong></span>
+          <span>HR Payroll Check: <strong id="hrCheck" class="text-accent">EMP-1042 ACTIVE</strong></span>
+        </div>
+
+        <div class="terminal left-log" id="dormantLog"></div>
+
+        <button class="btn btn-primary" id="ffBtn" onclick="fastForward()">
+          Fast-Forward Time to Trigger Date
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: EXECUTION / PAYLOAD -->
+    <section class="screen" id="screen-4">
+      <div class="card alert-mode" id="execCard">
+        <h1 class="text-red">ACT 4: LOGIC BOMB TRIGGERED</h1>
+        <p id="triggerReasonText">Condition evaluated to <strong>TRUE</strong>. Executing payload on simulated target...</p>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="wipeProgress"></div>
+        </div>
+
+        <div class="terminal exec-terminal" id="execLog"></div>
+
+        <div class="status-box defense-box">
+          <div>
+            <strong>How to prevent this in real life (Module III):</strong><br />
+            <span id="defenseList" class="muted-small"></span>
+          </div>
+          <button class="btn btn-outline" onclick="resetDemo()">Restart Demo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
